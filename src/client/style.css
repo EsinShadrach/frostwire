@@ -1,0 +1,134 @@
+:root {
+  --ice: #9fd8ff;
+  --ink: #0b141d;
+  --panel: rgba(11, 20, 29, 0.86);
+  --line: rgba(159, 216, 255, 0.22);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0b141d; color: #e8f3fb; }
+[hidden] { display: none !important; }
+#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+.overlay {
+  position: fixed; inset: 0; display: grid; place-items: center; padding: 16px;
+  background: radial-gradient(ellipse at center, rgba(11, 20, 29, 0.55), rgba(5, 10, 15, 0.88));
+  z-index: 10;
+}
+#menu { background: linear-gradient(180deg, #132536, #0b141d 70%); }
+.panel {
+  width: min(440px, 100%); padding: 28px; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 10px; display: grid; gap: 14px;
+  backdrop-filter: blur(6px);
+}
+h1, h2 { margin: 0; letter-spacing: 0.32em; font-weight: 800; color: var(--ice); text-shadow: 0 0 24px rgba(159, 216, 255, 0.45); }
+h1 { font-size: 34px; }
+h2 { font-size: 20px; }
+.tag { margin: -6px 0 6px; color: #8fa6b8; font-size: 13px; }
+label { display: grid; gap: 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #8fa6b8; }
+input {
+  width: 100%; padding: 11px 12px; font: inherit; font-size: 15px; color: #e8f3fb; text-transform: none; letter-spacing: 0;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); border-radius: 6px; outline: none; min-width: 0;
+}
+input:focus { border-color: var(--ice); }
+button {
+  padding: 12px 14px; font: inherit; font-weight: 600; font-size: 15px; color: #e8f3fb; cursor: pointer;
+  background: rgba(255, 255, 255, 0.07); border: 1px solid var(--line); border-radius: 6px;
+}
+button:hover { background: rgba(255, 255, 255, 0.13); }
+button.primary { background: var(--ice); color: var(--ink); border-color: transparent; }
+button.primary:hover { background: #c3e6ff; }
+button:disabled { opacity: 0.45; cursor: default; }
+.row { display: flex; gap: 8px; }
+.row button { flex: none; }
+.help { margin: 0; font-size: 12px; line-height: 1.6; color: #8fa6b8; }
+#menu-error { color: #ff8d7a; font-size: 13px; min-height: 18px; }
+#pause-state { font-size: 13px; color: #b9cddb; }
+#players { display: grid; gap: 4px; font-size: 14px; }
+#players div { display: flex; justify-content: space-between; padding: 7px 10px; background: rgba(255, 255, 255, 0.05); border-radius: 5px; }
+#players span { color: #8fa6b8; font-size: 12px; }
+
+#hud { position: fixed; inset: 0; pointer-events: none; user-select: none; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7); }
+
+#crosshair { position: absolute; left: 50%; top: 50%; --gap: 6px; }
+#crosshair i { position: absolute; background: #fff; box-shadow: 0 0 2px #000; }
+#crosshair i:nth-child(1) { width: 2px; height: 8px; left: -1px; top: calc(-8px - var(--gap)); }
+#crosshair i:nth-child(2) { width: 2px; height: 8px; left: -1px; top: var(--gap); }
+#crosshair i:nth-child(3) { width: 8px; height: 2px; left: calc(-8px - var(--gap)); top: -1px; }
+#crosshair i:nth-child(4) { width: 8px; height: 2px; left: var(--gap); top: -1px; }
+
+#hitmarker {
+  position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; margin: -13px; opacity: 0;
+  background:
+    linear-gradient(45deg, transparent 46%, #fff 46%, #fff 54%, transparent 54%),
+    linear-gradient(-45deg, transparent 46%, #fff 46%, #fff 54%, transparent 54%);
+  -webkit-mask: radial-gradient(circle, transparent 5px, #000 6px); mask: radial-gradient(circle, transparent 5px, #000 6px);
+}
+#hitmarker.head { filter: drop-shadow(0 0 3px #ff4b3a) hue-rotate(0deg); background:
+    linear-gradient(45deg, transparent 46%, #ff5a48 46%, #ff5a48 54%, transparent 54%),
+    linear-gradient(-45deg, transparent 46%, #ff5a48 46%, #ff5a48 54%, transparent 54%); }
+
+#vignette { position: absolute; inset: 0; opacity: 0; box-shadow: inset 0 0 160px 40px rgba(200, 20, 10, 0.75); }
+#zonewarn {
+  position: absolute; left: 50%; top: 22%; transform: translateX(-50%); padding: 8px 16px; display: none;
+  font-weight: 700; letter-spacing: 0.14em; font-size: 14px; color: #fff; background: rgba(190, 40, 30, 0.8); border-radius: 4px;
+}
+#status {
+  position: absolute; top: 14px; left: 50%; transform: translateX(-50%); padding: 7px 16px; white-space: nowrap;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.06em; background: rgba(11, 20, 29, 0.6); border-radius: 5px;
+}
+#banner { position: absolute; top: 28%; left: 0; right: 0; text-align: center; }
+#banner-main { font-size: clamp(28px, 5vw, 56px); font-weight: 800; letter-spacing: 0.08em; }
+#banner-sub { font-size: 16px; color: #cfe3f1; margin-top: 6px; }
+#feed { position: absolute; top: 14px; right: 16px; display: grid; gap: 4px; justify-items: end; font-size: 13px; }
+#feed div { padding: 5px 10px; background: rgba(11, 20, 29, 0.6); border-radius: 4px; }
+#feed b { color: var(--ice); }
+#spectate { position: absolute; bottom: 120px; left: 0; right: 0; text-align: center; font-size: 15px; font-weight: 600; }
+
+#vitals { position: absolute; left: 24px; bottom: 24px; display: flex; align-items: center; gap: 12px; }
+#hp-bar { width: 220px; height: 12px; background: rgba(11, 20, 29, 0.6); border-radius: 3px; overflow: hidden; }
+#hp-fill { height: 100%; width: 100%; background: #7be08f; transition: width 0.15s; }
+#hp-text { font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }
+#weapon { position: absolute; right: 24px; bottom: 20px; text-align: right; }
+#ammo { font-size: 34px; font-weight: 800; font-variant-numeric: tabular-nums; }
+#ammo small { font-size: 16px; font-weight: 600; color: #b9cddb; }
+#weapon-name { font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #b9cddb; }
+
+#scoreboard {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -30%); width: min(520px, calc(100% - 32px));
+  padding: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; text-shadow: none;
+}
+#scoreboard table { width: 100%; border-collapse: collapse; font-size: 14px; }
+#scoreboard th { text-align: right; font-size: 11px; letter-spacing: 0.1em; color: #8fa6b8; padding: 4px 8px; text-transform: uppercase; }
+#scoreboard td { text-align: right; padding: 8px; border-top: 1px solid rgba(255, 255, 255, 0.07); font-variant-numeric: tabular-nums; }
+#scoreboard th:first-child, #scoreboard td:first-child { text-align: left; }
+#scoreboard tr.me td { color: var(--ice); font-weight: 700; }
+#scoreboard tr.dead td:first-child { opacity: 0.5; }
+
+/* Marksman rifle scope: a black mask with a round window, fine cross-hairs and a centre dot */
+#scope {
+  position: absolute; inset: 0; opacity: 0; transition: opacity 0.08s;
+  background: radial-gradient(circle at center, transparent 0, transparent 39vh, rgba(0, 0, 0, 0.55) 39.4vh, #000 41vh, #000 100%);
+}
+#scope::before {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 80vh; height: 80vh; transform: translate(-50%, -50%);
+  border-radius: 50%; box-shadow: inset 0 0 9vh 2vh rgba(0, 0, 0, 0.6);
+}
+#scope i { position: absolute; background: rgba(0, 0, 0, 0.88); }
+#scope i:nth-child(1) { left: calc(50% - 40vh); right: calc(50% - 40vh); top: calc(50% - 0.5px); height: 1.5px; }
+#scope i:nth-child(2) { top: calc(50% - 40vh); bottom: calc(50% - 40vh); left: calc(50% - 0.5px); width: 1.5px; }
+#scope b { position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px; border-radius: 50%; background: #d8261c; }
+#crosshair { transition: opacity 0.1s; }
+
+/* Hit-direction markers: a red arc around the crosshair pointing to where the shot came from */
+#dmgdir { position: absolute; left: 50%; top: 50%; }
+#dmgdir div {
+  position: absolute; left: -150px; top: -150px; width: 300px; height: 300px; border-radius: 50%;
+  border-top: 7px solid rgba(255, 45, 30, 0.95); filter: drop-shadow(0 0 6px rgba(255, 30, 20, 0.8));
+  -webkit-mask: linear-gradient(90deg, transparent 22%, #000 40%, #000 60%, transparent 78%);
+  mask: linear-gradient(90deg, transparent 22%, #000 40%, #000 60%, transparent 78%);
+}
+#crouchtag {
+  position: absolute; left: 24px; bottom: 56px; font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
+  color: #cfe3f1; opacity: 0; transition: opacity 0.12s;
+}
