@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frostwire</title>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+
+    <div id="hud" hidden>
+      <div id="crosshair"><i></i><i></i><i></i><i></i></div>
+      <div id="scope"><i></i><i></i><b></b></div>
+      <div id="hitmarker"></div>
+      <div id="dmgdir"></div>
+      <div id="crouchtag">CROUCHED</div>
+      <div id="vignette"></div>
+      <div id="zonewarn">OUTSIDE THE SAFE ZONE</div>
+      <div id="status"></div>
+      <div id="banner"><div id="banner-main"></div><div id="banner-sub"></div></div>
+      <div id="feed"></div>
+      <div id="spectate"></div>
+      <div id="vitals">
+        <div id="hp-bar"><div id="hp-fill"></div></div>
+        <div id="hp-text">100</div>
+      </div>
+      <div id="weapon">
+        <div id="ammo"></div>
+        <div id="weapon-name"></div>
+      </div>
+      <div id="scoreboard" hidden></div>
+    </div>
+
+    <div id="pause" class="overlay" hidden>
+      <div class="panel">
+        <h2>FROSTWIRE</h2>
+        <div id="pause-state"></div>
+        <label>Invite link
+          <div class="row">
+            <input id="link" readonly />
+            <button id="copy">Copy</button>
+          </div>
+        </label>
+        <div id="players"></div>
+        <button id="start" class="primary" hidden>Start match</button>
+        <button id="resume" class="primary">Click to play</button>
+        <p class="help">
+          WASD move · Shift sprint · Space jump · Mouse aim / fire · Right-click aim · C crouch (slide out of a sprint) · R reload · 1 / 2 or wheel switch weapon · Tab scoreboard · Esc menu
+        </p>
+      </div>
+    </div>
+
+    <div id="menu" class="overlay">
+      <div class="panel">
+        <h1>FROSTWIRE</h1>
+        <p class="tag">4-player last-one-standing · best of 5 rounds</p>
+        <label>Your name
+          <input id="name" maxlength="16" placeholder="Player" autocomplete="off" />
+        </label>
+        <button id="join" class="primary" hidden></button>
+        <button id="create">Create private room</button>
+        <div id="menu-error"></div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/client/main.ts"></script>
+  </body>
+</html>
